@@ -4,3 +4,7 @@ product:
 
 dependencies:
   - //core/core-domain: exported
+
+test-dependencies:
+  - //core/core-testing
+  - $libs.kotlinx.coroutines.test

@@ -6,9 +6,8 @@ import dev.spaceapps.secvault.core.data.database.VaultItemDao
 import dev.spaceapps.secvault.core.data.database.VaultItemEntity
 import dev.spaceapps.secvault.core.domain.model.ItemType
 import dev.spaceapps.secvault.core.domain.model.LockState
-import dev.spaceapps.secvault.core.domain.model.VaultCreation
 import dev.spaceapps.secvault.core.domain.model.VaultItem
-import dev.spaceapps.secvault.core.domain.repository.VaultKeysRepository
+import dev.spaceapps.secvault.core.testing.FakeVaultKeysRepository
 import dev.spaceapps.secvault.feature.vault.data.dto.VaultItemPayloadDto
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -51,46 +50,9 @@ class VaultItemRepositoryTest {
         ) = record.ciphertext.map { (it.toInt() xor 0x5A).toByte() }.toByteArray()
     }
 
-    private class FakeKeys(
-        state: LockState,
-    ) : VaultKeysRepository {
-        override val lockState = MutableStateFlow(state)
-
-        override suspend fun refresh() = Unit
-
-        override fun isDeviceSecure() = true
-
-        override suspend fun createVault(): VaultCreation = error("unused")
-
-        override suspend fun hasPendingVault(): Boolean = false
-
-        override suspend fun resumePendingVault(): VaultCreation = error("unused")
-
-        override suspend fun completeOnboarding() = Unit
-
-        override suspend fun restoreVault(
-            words: List<String>,
-            accountId: String,
-            recoveryBlob: ByteArray,
-            populate: suspend () -> Unit,
-        ) = populate()
-
-        override suspend fun unlock() {
-            lockState.value = LockState.Unlocked
-        }
-
-        override suspend fun accountId(): String? = null
-
-        override suspend fun deleteVault() = Unit
-
-        override fun lock() {
-            lockState.value = LockState.Locked
-        }
-    }
-
     private val json = Json { ignoreUnknownKeys = true }
     private val dao = FakeDao()
-    private val keys = FakeKeys(LockState.Unlocked)
+    private val keys = FakeVaultKeysRepository(LockState.Unlocked, accountId = null)
     private val repo = VaultItemRepositoryImpl(dao, FakeCipher(), keys)
 
     private fun item(

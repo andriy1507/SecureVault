@@ -21,6 +21,9 @@ settings:
     minSdk: 30
     versionCode: 100
     versionName: 1.0.0
+    signing:
+      enabled: true
+      propertiesFile: keystore.properties
     resourcePackaging:
       excludes:
         - META-INF/AL2.0

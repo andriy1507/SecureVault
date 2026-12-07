@@ -2,9 +2,7 @@ package dev.spaceapps.secvault.feature.vault.data.passkey
 
 import dev.spaceapps.secvault.core.domain.model.ItemType
 import dev.spaceapps.secvault.core.domain.model.VaultItem
-import dev.spaceapps.secvault.core.domain.model.VaultItemSummary
-import dev.spaceapps.secvault.core.domain.model.toSummary
-import dev.spaceapps.secvault.core.domain.repository.VaultItemRepository
+import dev.spaceapps.secvault.core.testing.FakeVaultItemRepository
 import dev.spaceapps.secvault.feature.vault.domain.passkey.AssertPasskeyUseCase
 import dev.spaceapps.secvault.feature.vault.domain.passkey.CreatePasskeyUseCase
 import dev.spaceapps.secvault.feature.vault.domain.passkey.FindPasskeysUseCase
@@ -20,32 +18,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.runTest
 
 class PasskeyFlowTest {
-    private class FakeRepository : VaultItemRepository {
-        val items = MutableStateFlow<Map<String, VaultItem>>(emptyMap())
-
-        override fun observeSummaries(): Flow<List<VaultItemSummary>> =
-            items.map { m -> m.values.map { it.toSummary() } }
-
-        override suspend fun get(id: String) = items.value[id]
-
-        override suspend fun getAll() = items.value.values.filter { !it.isTrashed }
-
-        override suspend fun save(item: VaultItem) {
-            items.value = items.value + (item.id to item)
-        }
-
-        override suspend fun delete(id: String) {
-            items.value = items.value - id
-        }
-    }
-
-    private val repository = FakeRepository()
+    private val repository = FakeVaultItemRepository()
     private val crypto = PasskeyCryptoImpl()
     private val request = PasskeyCreationRequest(
         rpId = "webauthn.io",

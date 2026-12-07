@@ -295,5 +295,35 @@
     <ID>UseDataClass:VaultItemPayloadDto.kt$VaultItemPayloadDto</ID>
     <ID>UseDataClass:VaultKeyStorage.kt$VaultKeyStorage$Stored</ID>
     <ID>UseDataClass:VaultNavHost.kt$Entry</ID>
+    <ID>InvalidPackageDeclaration:FakeBackupRestorer.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:FakeVaultItemRepository.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:FakeVaultKeysRepository.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:MainDispatcher.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:SeededRandom.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:VaultItemFixtures.kt$package dev.spaceapps.secvault.core.testing</ID>
+    <ID>InvalidPackageDeclaration:SaveVaultItemUseCaseTest.kt$package dev.spaceapps.secvault.core.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:MviViewModelTest.kt$package dev.spaceapps.secvault.core.presentation.mvi</ID>
+    <ID>InvalidPackageDeclaration:AutofillUseCasesTest.kt$package dev.spaceapps.secvault.feature.autofill.domain</ID>
+    <ID>InvalidPackageDeclaration:GeneratorUseCasesTest.kt$package dev.spaceapps.secvault.feature.generator.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:GeneratorViewModelTest.kt$package dev.spaceapps.secvault.feature.generator.presentation</ID>
+    <ID>InvalidPackageDeclaration:LockUseCasesTest.kt$package dev.spaceapps.secvault.feature.lock.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:LockViewModelTest.kt$package dev.spaceapps.secvault.feature.lock.presentation</ID>
+    <ID>InvalidPackageDeclaration:OnboardingUseCasesTest.kt$package dev.spaceapps.secvault.feature.onboarding.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:OnboardingViewModelTest.kt$package dev.spaceapps.secvault.feature.onboarding.presentation</ID>
+    <ID>InvalidPackageDeclaration:FakeSettingsRepository.kt$package dev.spaceapps.secvault.feature.settings.domain</ID>
+    <ID>InvalidPackageDeclaration:SettingsUseCasesTest.kt$package dev.spaceapps.secvault.feature.settings.domain</ID>
+    <ID>InvalidPackageDeclaration:SettingsViewModelTest.kt$package dev.spaceapps.secvault.feature.settings.presentation</ID>
+    <ID>InvalidPackageDeclaration:BackupUseCasesTest.kt$package dev.spaceapps.secvault.feature.vault.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:ParseScannedCodeUseCaseTest.kt$package dev.spaceapps.secvault.feature.vault.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:TrashUseCasesTest.kt$package dev.spaceapps.secvault.feature.vault.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:VaultFakes.kt$package dev.spaceapps.secvault.feature.vault.domain</ID>
+    <ID>InvalidPackageDeclaration:VaultUseCasesTest.kt$package dev.spaceapps.secvault.feature.vault.domain.usecase</ID>
+    <ID>InvalidPackageDeclaration:BackupViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.backup</ID>
+    <ID>InvalidPackageDeclaration:ItemDetailViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.detail</ID>
+    <ID>InvalidPackageDeclaration:ItemEditViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.edit</ID>
+    <ID>InvalidPackageDeclaration:PresentationFakes.kt$package dev.spaceapps.secvault.feature.vault.presentation</ID>
+    <ID>InvalidPackageDeclaration:ScanCodeViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.scan</ID>
+    <ID>InvalidPackageDeclaration:TrashViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.trash</ID>
+    <ID>InvalidPackageDeclaration:VaultListViewModelTest.kt$package dev.spaceapps.secvault.feature.vault.presentation.list</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -5,3 +5,7 @@ product:
 dependencies:
   - $libs.androidx.lifecycle.viewmodel: exported
   - $libs.kotlinx.coroutines.core: exported
+
+test-dependencies:
+  - //core/core-testing
+  - $libs.kotlinx.coroutines.test

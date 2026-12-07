@@ -1,0 +1,11 @@
+product:
+  type: kmp/lib
+  platforms: [ android, iosArm64, iosSimulatorArm64 ]
+
+# Test-only helpers: fakes for core-domain interfaces and coroutine test utilities.
+# Use only under test-dependencies, never as a production dependency.
+dependencies:
+  - //core/core-domain: exported
+  - //core/core-presentation: exported
+  - $libs.kotlinx.coroutines.core: exported
+  - $libs.kotlinx.coroutines.test: exported
