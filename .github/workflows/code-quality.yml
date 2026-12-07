@@ -58,3 +58,32 @@ jobs:
           name: lint-reports
           path: build/reports/lint/
           retention-days: 7
+
+  test:
+    name: unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Kotlin toolchain and dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/JetBrains
+            ~/.m2/repository
+          key: kotlin-toolchain-${{ hashFiles('kotlin', 'libs.versions.toml', '**/module.yaml', 'project.yaml') }}
+          restore-keys: kotlin-toolchain-
+
+      # iOS tests need macOS; Android (JVM) tests cover the common test code.
+      - name: Run unit tests
+        run: bash ./kotlin test -p android
+
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: build/logs/
+          retention-days: 7

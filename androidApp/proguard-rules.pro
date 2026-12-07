@@ -19,3 +19,7 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# cryptography-kotlin's JDK provider references BouncyCastle classes only in an
+# optional bridge that is never loaded here (BouncyCastle is not a dependency).
+-dontwarn org.bouncycastle.**

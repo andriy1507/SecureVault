@@ -7,6 +7,10 @@ build/
 .kotlin/
 .amper/
 
+# IDE settings (local per developer)
+.idea/
+*.iml
+
 # Secrets and keys (never commit)
 .env
 .env.*

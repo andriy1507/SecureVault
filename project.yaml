@@ -3,6 +3,7 @@ modules:
   - core/core-data
   - core/core-domain
   - core/core-presentation
+  - core/core-testing
   - core/core-ui
   - feature/autofill/autofill-domain
   - feature/generator/generator-data

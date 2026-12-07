@@ -12,9 +12,8 @@ import dev.spaceapps.secvault.core.domain.model.ItemType
 import dev.spaceapps.secvault.core.domain.model.LockState
 import dev.spaceapps.secvault.core.domain.model.Passkey
 import dev.spaceapps.secvault.core.domain.model.PasswordHistoryEntry
-import dev.spaceapps.secvault.core.domain.model.VaultCreation
 import dev.spaceapps.secvault.core.domain.model.VaultItem
-import dev.spaceapps.secvault.core.domain.repository.VaultKeysRepository
+import dev.spaceapps.secvault.core.testing.FakeVaultKeysRepository
 import dev.spaceapps.secvault.feature.vault.domain.model.ImportResult
 import dev.spaceapps.secvault.feature.vault.domain.usecase.ExportVaultUseCase
 import dev.spaceapps.secvault.feature.vault.domain.usecase.ImportBackupUseCase
@@ -80,43 +79,6 @@ class VaultBackupRepositoryTest {
         private fun ByteArray.xor() = map { (it.toInt() xor 0x5A).toByte() }.toByteArray()
     }
 
-    private class FakeKeys(
-        private val id: String?,
-    ) : VaultKeysRepository {
-        override val lockState = MutableStateFlow(LockState.Unlocked)
-        var restoredAccount: String? = null
-
-        override suspend fun refresh() = Unit
-
-        override fun isDeviceSecure() = true
-
-        override suspend fun createVault(): VaultCreation = error("unused")
-
-        override suspend fun hasPendingVault(): Boolean = false
-
-        override suspend fun resumePendingVault(): VaultCreation = error("unused")
-
-        override suspend fun completeOnboarding() = Unit
-
-        override suspend fun restoreVault(
-            words: List<String>,
-            accountId: String,
-            recoveryBlob: ByteArray,
-            populate: suspend () -> Unit,
-        ) {
-            restoredAccount = accountId
-            populate()
-        }
-
-        override suspend fun unlock() = Unit
-
-        override suspend fun accountId(): String? = restoredAccount ?: id
-
-        override suspend fun deleteVault() = Unit
-
-        override fun lock() = Unit
-    }
-
     private val words = List(BackupFormat.PHRASE_WORDS) { "word$it" }
     private val accountId = "7F3A-91C2-E04B-D58E"
 
@@ -124,7 +86,7 @@ class VaultBackupRepositoryTest {
     private inner class Vault(
         id: String? = accountId,
     ) {
-        val keys = FakeKeys(id)
+        val keys = FakeVaultKeysRepository(LockState.Unlocked, accountId = id)
         val items = VaultItemRepositoryImpl(FakeDao(), FakeCipher(), keys)
         val backups = VaultBackupRepositoryImpl(FakeBackupCipher(accountId, words))
         val export = ExportVaultUseCase(items, backups, keys)
@@ -177,7 +139,7 @@ class VaultBackupRepositoryTest {
 
             val newPhone = Vault(id = null)
             assertEquals(ImportResult(3, 0), newPhone.restore(file.content, words))
-            assertEquals(accountId, newPhone.keys.restoredAccount)
+            assertEquals(accountId, newPhone.keys.restoredAccountId)
             val restored = newPhone.items.getAll().associateBy { it.id }
             assertEquals(setOf("l1", "c1", "n1"), restored.keys)
             assertEquals(fullLogin, restored.getValue("l1"))

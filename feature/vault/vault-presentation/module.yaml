@@ -5,3 +5,7 @@ product:
 dependencies:
   - //feature/vault/vault-domain: exported
   - //core/core-presentation: exported
+
+test-dependencies:
+  - //core/core-testing
+  - $libs.kotlinx.coroutines.test
