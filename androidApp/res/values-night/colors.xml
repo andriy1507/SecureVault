@@ -6,6 +6,6 @@
     <color name="autofill_background">#1F1F25</color>
     <color name="autofill_title">#E4E1E9</color>
     <color name="autofill_subtitle">#C6C5D0</color>
-    <color name="autofill_icon_container">#293CA0</color>
-    <color name="autofill_icon">#DEE0FF</color>
+    <color name="autofill_icon_container">#7A1A6B</color>
+    <color name="autofill_icon">#FFD7F2</color>
 </resources>

@@ -7,13 +7,13 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-/** Material 3 baseline palette generated from seed #4355B9 (see the design file). */
+/** Material 3 palette with a fuchsia accent (seed #A3188C). */
 internal object Palette {
     // Light
-    val LightPrimary = Color(0xFF4355B9)
+    val LightPrimary = Color(0xFFA3188C)
     val LightOnPrimary = Color(0xFFFFFFFF)
-    val LightPrimaryContainer = Color(0xFFDEE0FF)
-    val LightOnPrimaryContainer = Color(0xFF00105C)
+    val LightPrimaryContainer = Color(0xFFFFD7F2)
+    val LightOnPrimaryContainer = Color(0xFF3A0030)
     val LightSecondary = Color(0xFF5B5D72)
     val LightOnSecondary = Color(0xFFFFFFFF)
     val LightSecondaryContainer = Color(0xFFE0E1F9)
@@ -38,13 +38,13 @@ internal object Palette {
     val LightOutlineVariant = Color(0xFFC6C5D0)
     val LightInverseSurface = Color(0xFF303036)
     val LightInverseOnSurface = Color(0xFFF2EFF7)
-    val LightInversePrimary = Color(0xFFBAC3FF)
+    val LightInversePrimary = Color(0xFFFFADEB)
 
     // Dark
-    val DarkPrimary = Color(0xFFBAC3FF)
-    val DarkOnPrimary = Color(0xFF08218A)
-    val DarkPrimaryContainer = Color(0xFF293CA0)
-    val DarkOnPrimaryContainer = Color(0xFFDEE0FF)
+    val DarkPrimary = Color(0xFFFFADEB)
+    val DarkOnPrimary = Color(0xFF5E0055)
+    val DarkPrimaryContainer = Color(0xFF7A1A6B)
+    val DarkOnPrimaryContainer = Color(0xFFFFD7F2)
     val DarkSecondary = Color(0xFFC4C5DD)
     val DarkOnSecondary = Color(0xFF2D2F42)
     val DarkSecondaryContainer = Color(0xFF424659)
@@ -69,7 +69,7 @@ internal object Palette {
     val DarkOutlineVariant = Color(0xFF46464F)
     val DarkInverseSurface = Color(0xFFE4E1E9)
     val DarkInverseOnSurface = Color(0xFF303036)
-    val DarkInversePrimary = Color(0xFF4355B9)
+    val DarkInversePrimary = Color(0xFFA3188C)
 
     // Extended (not part of the M3 scheme)
     val LightSuccess = Color(0xFF1E6C3A)
@@ -84,7 +84,7 @@ internal object Palette {
     val LightOnOrangeContainer = Color(0xFF2E1500)
     val DarkOrangeContainer = Color(0xFF6A3B00)
     val DarkOnOrangeContainer = Color(0xFFFFDCC1)
-    val CardGradientEnd = Color(0xFF6C4DFF)
+    val CardGradientEnd = Color(0xFFD42BA8)
     val OnCard = Color(0xFFFFFFFF)
     val QrBackground = Color(0xFFFFFFFF)
     val ScannerBackground = Color(0xFF1A1A1F)
